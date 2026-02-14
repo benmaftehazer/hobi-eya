@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Chasse aux Cœurs - Saint-Valentin 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Classes pour les textes personnalisables */
+        .editable-text {
+            font-family: 'Segoe UI', Arial, sans-serif !important;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        .editable-title {
+            font-family: 'Segoe UI', Arial, sans-serif !important;
+            font-weight: bold;
+        }
+
+        /* Particules scintillantes */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: particleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { transform: translateY(-20px) scale(2); opacity: 0.8; }
+        }
+
+        /* Cœurs dansants */
+        .dancing-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .dancing-heart {
+            position: absolute;
+            font-size: 25px;
+            animation: dance 8s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes dance {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+                transform: translateY(80vh) rotate(72deg) scale(1.2);
+            }
+            40% {
+                transform: translateY(60vh) rotate(144deg) scale(0.8);
+            }
+            60% {
+                transform: translateY(40vh) rotate(216deg) scale(1.4);
+            }
+            80% {
+                transform: translateY(20vh) rotate(288deg) scale(0.9);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Conteneur principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* En-tête avec effet 3D */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            perspective: 1000px;
+        }
+
+        .header h1 {
+            font-size: 4.5em;
+            color: white;
+            text-shadow: 0 0 30px #ff1493, 0 0 60px #ff69b4;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            animation: title3D 4s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes title3D {
+            0%, 100% { transform: rotateX(0deg) rotateY(0deg); text-shadow: 0 0 30px #ff1493; }
+            25% { transform: rotateX(10deg) rotateY(10deg); text-shadow: 0 0 50px #ffd700; }
+            50% { transform: rotateX(0deg) rotateY(20deg); text-shadow: 0 0 80px #ff1493; }
+            75% { transform: rotateX(-10deg) rotateY(10deg); text-shadow: 0 0 50px #ffd700; }
+        }
+
+        .header p {
+            font-size: 2em;
+            color: white;
+            margin-top: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 20px #ff1493;
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 20px #ff1493; }
+            50% { text-shadow: 0 0 40px #ffd700, 0 0 60px #ff1493; }
+        }
+
+        /* Message personnalisé avec effet de verre */
+        .personal-message {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 70px;
+            padding: 35px 45px;
+            margin: 30px auto;
+            max-width: 850px;
+            text-align: center;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.4);
+            transform-style: preserve-3d;
+            animation: cardFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-10px) rotateX(2deg); }
+        }
+
+        .personal-message p {
+            font-size: 2.2em;
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            text-shadow: 0 0 15px #ff1493;
+        }
+
+        /* Section du jeu */
+        .game-section {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 70px;
+            padding: 50px;
+            margin: 50px 0;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, transparent 70%);
+            animation: rotateBg 20s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .game-title {
+            text-align: center;
+            font-size: 3.2em;
+            color: white;
+            margin-bottom: 40px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 30px #ff1493;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Nouveau jeu : Chasse aux Cœurs */
+        .catch-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .game-area {
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 0 50px rgba(255, 20, 147, 0.5);
+            cursor: pointer;
+        }
+
+        .floating-target {
+            position: absolute;
+            font-size: 3em;
+            cursor: pointer;
+            transition: transform 0.2s;
+            animation: floatTarget 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px #ff1493);
+            user-select: none;
+        }
+
+        @keyframes floatTarget {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        .floating-target:hover {
+            transform: scale(1.3) rotate(5deg);
+            filter: drop-shadow(0 0 30px #ffd700);
+        }
+
+        .floating-target:active {
+            transform: scale(0.8);
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 25px 45px;
+            border-radius: 50px;
+            border: 3px solid white;
+            text-align: center;
+            min-width: 180px;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.3);
+        }
+
+        .stat-value {
+            font-size: 3.5em;
+            color: #ffd700;
+            text-shadow: 0 0 30px #ff1493;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.5em;
+            color: white;
+            margin-top: 10px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .game-timer {
+            font-size: 3em;
+            color: white;
+            text-shadow: 0 0 30px #ff1493;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px 50px;
+            border-radius: 60px;
+            border: 3px solid white;
+            animation: timerPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); background: rgba(255, 20, 147, 0.3); }
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .game-btn {
+            background: linear-gradient(45deg, #ff1493, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 2em;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+
+        .game-btn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(45deg, #ffd700, #ff1493);
+            box-shadow: 0 0 50px #ffd700;
+        }
+
+        .game-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        /* Grille des messages d'amour avec effet de carte */
+        .messages-section {
+            margin: 70px 0;
+        }
+
+        .messages-title {
+            text-align: center;
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 50px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 30px #ff1493;
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            perspective: 2000px;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 35px 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.5s;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.3);
+            transform-style: preserve-3d;
+            animation: cardAppear 0.5s ease-out;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .message-card:hover {
+            transform: translateY(-20px) scale(1.05) rotateX(5deg);
+            box-shadow: 0 30px 60px rgba(255, 215, 0, 0.5);
+            border-color: #ffd700;
+        }
+
+        .message-icon {
+            font-size: 4em;
+            margin-bottom: 25px;
+            animation: iconSpin 8s linear infinite;
+        }
+
+        @keyframes iconSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .message-short {
+            font-size: 1.8em;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 10px #ff1493;
+        }
+
+        .message-long {
+            font-size: 1.4em;
+            color: #ffd700;
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            border: 2px solid white;
+            animation: messageReveal 0.5s;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        @keyframes messageReveal {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .message-card.show .message-long {
+            display: block;
+        }
+
+        /* Roue de la chance améliorée */
+        .wheel-section {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 70px;
+            padding: 50px;
+            margin: 50px 0;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+        }
+
+        .wheel-title {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 40px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 30px #ff1493;
+        }
+
+        .wheel-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto 40px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff6b6b 0deg 45deg,
+                #ffd93d 45deg 90deg,
+                #ffb347 90deg 135deg,
+                #ff6b6b 135deg 180deg,
+                #ffd93d 180deg 225deg,
+                #ffb347 225deg 270deg,
+                #ff6b6b 270deg 315deg,
+                #ffd93d 315deg 360deg
+            );
+            transition: transform 4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+            cursor: pointer;
+            border: 5px solid white;
+            box-shadow: 0 0 80px #ff1493;
+            animation: wheelGlow 2s infinite;
+        }
+
+        @keyframes wheelGlow {
+            0%, 100% { box-shadow: 0 0 80px #ff1493; }
+            50% { box-shadow: 0 0 150px #ffd700; }
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4em;
+            filter: drop-shadow(0 0 30px #ffd700);
+            animation: pointerBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes pointerBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .wheel-message {
+            font-size: 2.2em;
+            color: white;
+            min-height: 100px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 60px;
+            border: 3px solid white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 20px #ff1493;
+            animation: messagePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes messagePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Compteur de bisous animé */
+        .kiss-section {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 70px;
+            padding: 50px;
+            margin: 50px 0;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.4);
+        }
+
+        .kiss-title {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 30px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 30px #ff1493;
+        }
+
+        .kiss-display {
+            position: relative;
+            display: inline-block;
+        }
+
+        .kiss-counter {
+            font-size: 6em;
+            color: #ffd700;
+            text-shadow: 0 0 50px #ff1493;
+            margin: 30px 0;
+            animation: kissPop 1s ease-in-out infinite;
+        }
+
+        @keyframes kissPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .kiss-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .kiss-btn {
+            background: linear-gradient(135deg, #ff1493, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 2em;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.4);
+        }
+
+        .kiss-btn:hover {
+            transform: scale(1.1) rotate(2deg);
+            background: linear-gradient(135deg, #ffd700, #ff1493);
+            box-shadow: 0 0 60px #ffd700;
+        }
+
+        /* Lettre d'amour avec effet de parchemin */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 80px;
+            padding: 70px;
+            margin: 70px 0;
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(255, 20, 147, 0.5);
+            transform-style: preserve-3d;
+            animation: letterWave 6s ease-in-out infinite;
+        }
+
+        @keyframes letterWave {
+            0%, 100% { transform: rotateX(0deg) rotateY(0deg); }
+            25% { transform: rotateX(2deg) rotateY(2deg); }
+            75% { transform: rotateX(-2deg) rotateY(-2deg); }
+        }
+
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5em;
+            background: white;
+            padding: 25px;
+            border-radius: 50%;
+            box-shadow: 0 0 60px #ff1493;
+            border: 4px solid #ffd700;
+            animation: envelopeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        .letter-text {
+            font-size: 2em;
+            color: white;
+            line-height: 2;
+            margin-top: 60px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 20px #ff1493;
+        }
+
+        .letter-signature {
+            font-size: 2.5em;
+            color: #ffd700;
+            margin-top: 40px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            animation: signatureSparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes signatureSparkle {
+            0%, 100% { text-shadow: 0 0 30px #ffd700; }
+            50% { text-shadow: 0 0 60px #ff1493, 0 0 90px #ffd700; }
+        }
+
+        /* Bouton surprise spectaculaire */
+        .surprise-btn {
+            text-align: center;
+            margin: 70px 0 50px;
+            perspective: 1000px;
+        }
+
+        .btn-surprise {
+            background: linear-gradient(45deg, #ff1493, #ffd700, #ff6b6b, #ff1493);
+            background-size: 300% 300%;
+            border: none;
+            padding: 35px 90px;
+            font-size: 3.2em;
+            color: white;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.5s;
+            border: 5px solid white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            box-shadow: 0 0 100px #ff1493;
+            animation: btnGradient 3s ease infinite, btnFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes btnGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes btnFloat {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 150px #ffd700, 0 0 200px #ff1493;
+        }
+
+        /* Popup améliorée */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotate(-10deg);
+            background: linear-gradient(135deg, #ff1493, #ff6b6b);
+            padding: 60px;
+            border-radius: 80px;
+            color: white;
+            text-align: center;
+            border: 6px solid white;
+            box-shadow: 0 0 200px #ffd700;
+            z-index: 1000;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.5);
+            max-width: 90%;
+        }
+
+        .popup.show {
+            transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        }
+
+        .popup h2 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-shadow: 0 0 30px #ffd700;
+        }
+
+        .popup p {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .popup button {
+            background: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.8em;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #ff1493;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 3px solid #ffd700;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .popup button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px white;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 3em; }
+            .game-area { height: 300px; }
+            .stat-box { min-width: 140px; padding: 15px 25px; }
+            .stat-value { font-size: 2.5em; }
+            .wheel-container { width: 280px; height: 280px; }
+            .btn-surprise { font-size: 2.2em; padding: 25px 50px; }
+            .popup { padding: 40px; }
+            .popup h2 { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particules -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Cœurs dansants -->
+    <div class="dancing-hearts" id="dancingHearts"></div>
+
+    <div class="container">
+        <!-- En-tête -->
+        <div class="header">
+            <h1 class="editable-title">💖 Chasse aux Cœurs 💖</h1>
+            <p id="greetingMessage" class="editable-text">Pour toi, mon amour</p>
+        </div>
+
+        <!-- Message personnalisé -->
+        <div class="personal-message" id="personalMessage">
+            <p class="editable-text"> eyouta hobi hadha  cadeau liik enti w nchlh ye3jbk ❤️</p>
+        </div>
+
+        <!-- Section du jeu : Chasse aux Cœurs -->
+        <div class="game-section">
+            <h2 class="game-title editable-title">🎯 Attrape les Cœurs qui dansent ! 🎯</h2>
+            
+            <div class="catch-game">
+                <!-- Zone de jeu -->
+                <div class="game-area" id="gameArea" onclick="catchHeart(event)">
+                    <!-- Les cœurs seront générés ici -->
+                </div>
+
+                <!-- Statistiques -->
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="scoreDisplay">0</div>
+                        <div class="stat-label">Cœurs attrapés</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="highScoreDisplay">0</div>
+                        <div class="stat-label">Record</div>
+                    </div>
+                </div>
+
+                <!-- Timer -->
+                <div class="game-timer" id="timerDisplay">30s</div>
+
+                <!-- Contrôles -->
+                <div class="game-controls">
+                    <button class="game-btn" onclick="startGame()" id="startBtn">▶ Commencer</button>
+                    <button class="game-btn" onclick="resetGame()" id="resetBtn">🔄 Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages d'amour (8 messages) -->
+        <div class="messages-section">
+            <h2 class="messages-title editable-title">💌 Messages du Cœur 💌</h2>
+            <div class="messages-grid" id="messagesGrid"></div>
+        </div>
+
+        <!-- Roue de la chance améliorée -->
+        <div class="wheel-section">
+            <h2 class="wheel-title editable-title">🎡 La Roue Enchantée 🎡</h2>
+            <div class="wheel-container">
+                <div class="wheel" id="loveWheel"></div>
+                <div class="wheel-pointer">💘</div>
+            </div>
+            <div class="wheel-message" id="wheelMessage">Clique sur la roue pour découvrir ton message</div>
+            <button class="game-btn" onclick="spinWheel()" style="margin-top: 30px;">Faire tourner</button>
+        </div>
+
+        <!-- Compteur de bisous -->
+        <div class="kiss-section">
+            <h2 class="kiss-title editable-title">💋 Bisous Magiques 💋</h2>
+            <div class="kiss-display">
+                <div class="kiss-counter" id="kissCounter">0</div>
+            </div>
+            <div class="kiss-buttons">
+                <button class="kiss-btn" onclick="addKiss()">+1 Bisou</button>
+                <button class="kiss-btn" onclick="addTenKisses()">+100 Bisous</button>
+                <button class="kiss-btn" onclick="resetKisses()">Reset</button>
+            </div>
+        </div>
+
+        <!-- Lettre d'amour -->
+        <div class="love-letter">
+            <div class="letter-text" id="loveLetter">
+                hobi EYA<br><br>
+                nhbk barcha rani wlh rani nmout alik alaghaleb hni baad ala baadhna wla rani bjanbek ama hmdlh 9loubna mortabta bl baadhha, samhini ala kol chy y rohi raki deniti w hyeti kol rabi ikhalina ll baadhna nchlh w itawel fi 3echratna w iji nhar w nwalo dima ma baadhna fi denya w naamlo family y ahla mama fi denya <b>nhhhhhbk y ahla nwara fi denya 💘💘💘</b> 
+            </div>
+            <div class="letter-signature" id="signature">Pour toujours, WLIDEK SGHAYER 💖</div>
+        </div>
+
+        <!-- Bouton surprise -->
+        <div class="surprise-btn">
+            <button class="btn-surprise" onclick="showSurprise()">✨ Surprise Magique ✨</button>
+        </div>
+    </div>
+
+    <!-- Popup surprise -->
+    <div class="overlay" id="overlay" onclick="hidePopup()"></div>
+    <div class="popup" id="popup">
+        <h2 id="popupTitle" class="editable-title">💖 Surprise !</h2>
+        <p id="popupMessage" class="editable-text">RAKI AHLA ENSEN FI DENYA </p>
+        <button onclick="hidePopup()">Fermer</button>
+    </div>
+
+    <script>
+        // ==================== CONFIGURATION PERSONNALISABLE ====================
+        // Remplace ces informations par les vôtres - MAINTENANT FACILE À MODIFIER !
+        const CONFIG = {
+            yourName: "WLIDEK", // Change par ton prénom
+            theirName: "TOUTAA", // Change par le prénom de ta moitié
+            personalMessage: "Eyouta hobi hadha cadeau liik w nchlh ye3jbk y rohi❤️",
+            
+            // 8 messages d'amour personnalisables
+            loveMessages: [
+                { icon: "💕", short: "Mon rayon de soleil", long: "enti chamsi eli mdhawyetli hyetii" },
+                { icon: "💖", short: "Mon cœur", long: "enti a9rab ensen ll 9albii y 9albii" },
+                { icon: "💓", short: "Notre amour", long: "enti ahla ensen fi hyeti maak nkoun dima farhan" },
+                { icon: "💝", short: "Mon trésor", long: "enti jenti fi denya hadhi rabi ikhalik liya" },
+                { icon: "💞", short: "Âmes sœurs", long: "hni tekhla9a ll baadhna rabi zra3 fina lhob y ahla hob fi denya ." },
+                { icon: "💘", short: "Pour toujours", long: "hobna howa a9wa hob fi denya bch i3ich fina ala toool." }
+            ],
+            
+            // Messages pour la roue
+            wheelMessages: [
+                "💕 enti rohi w denity",
+                "💖 nhbk w nhbk w nhbk kol youm nzid nhbk akthar w akthar",
+                "💗 dhehektk ma famech ma ahla menha fi denya kool ",
+                "💓 nhhhhbk",
+                "💘 hyetii ",
+                "💝 enti ahsen w aghla hdiya jetni fi hyeti ",
+                "💞 2amourtiii",
+                "💟 hobna bch ikhalina dima marboutin bl baadhna beli bch nkono baad"
+            ]
+        };
+
+        // ==================== VARIABLES DU JEU ====================
+        let score = 0;
+        let highScore = localStorage.getItem('loveHighScore') || 0;
+        let timeLeft = 30;
+        let gameActive = false;
+        let timerInterval;
+        let heartInterval;
+        let kissCount = 0;
+        let heartGenerationRate = 800; // ms
+
+        // ==================== INITIALISATION ====================
+        window.onload = function() {
+            createParticles();
+            createDancingHearts();
+            initMessages();
+            setPersonalizedContent();
+            document.getElementById('highScoreDisplay').textContent = highScore;
+            createInitialHearts();
+        };
+
+        // ==================== CONTENU PERSONNALISÉ ====================
+        function setPersonalizedContent() {
+            // Message de bienvenue personnalisé
+            const hours = new Date().getHours();
+            let greeting = '';
+            if (hours < 12) greeting = `Bonjour ${CONFIG.theirName} ☀️`;
+            else if (hours < 18) greeting = `Bon après-midi ${CONFIG.theirName} 🌤️`;
+            else greeting = `Bonsoir ${CONFIG.theirName} 🌙`;
+            document.getElementById('greetingMessage').textContent = greeting;
+
+            // Message personnel
+            document.querySelector('.personal-message p').textContent = CONFIG.personalMessage;
+
+            // Lettre d'amour personnalisée
+            document.getElementById('loveLetter').innerHTML = `
+                ${CONFIG.theirName} , 2amourtii<br><br>
+                 nhbk barcha rani wlh rani nmout alik alaghaleb hni baad ala baadhna wla rani bjanbek ama hmdlh 9loubna mortabta bl baadhha, samhini ala kol chy y rohi raki deniti w hyeti kol rabi ikhalina ll baadhna nchlh w itawel fi 3echratna w iji nhar w nwalo dima ma baadhna fi denya w naamlo family y ahla mama fi denya <b> nhhhhhbk y ahla nwara fi denya 💘💘💘</b> 
+            `;
+            document.getElementById('signature').innerHTML = `Pour toujours, ${CONFIG.yourName} 💖`;
+        }
+
+        // ==================== PARTICULES ====================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ==================== CŒURS DANSANTS ====================
+        function createDancingHearts() {
+            const container = document.getElementById('dancingHearts');
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝', '💞'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'dancing-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.animationDuration = (Math.random() * 8 + 5) + 's';
+                heart.style.opacity = Math.random() * 0.5 + 0.2;
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 13000);
+            }, 500);
+        }
+
+        // ==================== JEU : CHASSE AUX CŒURS ====================
+        function createInitialHearts() {
+            const area = document.getElementById('gameArea');
+            for (let i = 0; i < 5; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            if (!gameActive) return;
+            
+            const area = document.getElementById('gameArea');
+            const heart = document.createElement('div');
+            heart.className = 'floating-target';
+            heart.innerHTML = ['❤️', '💕', '💖', '💗', '💓', '💘'][Math.floor(Math.random() * 6)];
+            heart.style.left = Math.random() * (area.offsetWidth - 60) + 'px';
+            heart.style.top = Math.random() * (area.offsetHeight - 60) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            heart.onclick = (e) => {
+                e.stopPropagation();
+                if (gameActive) {
+                    catchHeartTarget(heart);
+                }
+            };
+            area.appendChild(heart);
+            
+            // Faire disparaître le cœur après un certain temps
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                    if (gameActive) {
+                        createHeart(); // Remplacer le cœur perdu
+                    }
+                }
+            }, 3000);
+        }
+
+        function catchHeartTarget(heart) {
+            if (!gameActive) return;
+            
+            score++;
+            document.getElementById('scoreDisplay').textContent = score;
+            
+            // Effet visuel
+            heart.style.transform = 'scale(1.5)';
+            heart.style.transition = 'all 0.2s';
+            
+            createMiniExplosion(heart.offsetLeft + 30, heart.offsetTop + 30);
+            
+            setTimeout(() => {
+                heart.remove();
+                if (gameActive) {
+                    createHeart(); // Créer un nouveau cœur
+                }
+            }, 200);
+            
+            // Vérifier le record
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('loveHighScore', highScore);
+                document.getElementById('highScoreDisplay').textContent = highScore;
+            }
+        }
+
+        function catchHeart(event) {
+            // Clic dans la zone vide
+        }
+
+        function startGame() {
+            if (gameActive) return;
+            
+            // Reset
+            score = 0;
+            timeLeft = 30;
+            document.getElementById('scoreDisplay').textContent = '0';
+            document.getElementById('timerDisplay').textContent = timeLeft + 's';
+            
+            // Nettoyer la zone
+            const area = document.getElementById('gameArea');
+            area.innerHTML = '';
+            
+            // Activer le jeu
+            gameActive = true;
+            document.getElementById('startBtn').disabled = true;
+            
+            // Créer les premiers cœurs
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createHeart(), i * 200);
+            }
+            
+            // Démarrer le timer
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timerDisplay').textContent = timeLeft + 's';
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+            
+            // Générer des cœurs régulièrement
+            heartInterval = setInterval(() => {
+                if (gameActive) {
+                    createHeart();
+                }
+            }, heartGenerationRate);
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            clearInterval(heartInterval);
+            
+            // Nettoyer la zone
+            const area = document.getElementById('gameArea');
+            area.innerHTML = '';
+            
+            document.getElementById('startBtn').disabled = false;
+            
+            // Afficher le résultat
+            showPopup('🎮 Partie terminée !', 
+                `Bravo ${CONFIG.theirName} !\nTu as attrapé ${score} cœurs !\nRecord: ${highScore} cœurs 💖`);
+            
+            createHeartExplosion();
+        }
+
+        function resetGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            clearInterval(heartInterval);
+            
+            score = 0;
+            timeLeft = 30;
+            document.getElementById('scoreDisplay').textContent = '0';
+            document.getElementById('timerDisplay').textContent = '30s';
+            document.getElementById('startBtn').disabled = false;
+            
+            const area = document.getElementById('gameArea');
+            area.innerHTML = '';
+            createInitialHearts();
+        }
+
+        // ==================== MESSAGES D'AMOUR ====================
+        function initMessages() {
+            const grid = document.getElementById('messagesGrid');
+            grid.innerHTML = '';
+            
+            CONFIG.loveMessages.forEach((msg, index) => {
+                const card = document.createElement('div');
+                card.className = 'message-card';
+                card.onclick = () => toggleMessage(card);
+                card.innerHTML = `
+                    <div class="message-icon">${msg.icon}</div>
+                    <div class="message-short">${msg.short}</div>
+                    <div class="message-long">${msg.long}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleMessage(card) {
+            if (card.classList.contains('show')) {
+                card.classList.remove('show');
+            } else {
+                card.classList.add('show');
+                createMiniExplosion(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight
+                );
+            }
+        }
+
+        // ==================== ROUE DE LA CHANCE ====================
+        function spinWheel() {
+            const wheel = document.getElementById('loveWheel');
+            const message = document.getElementById('wheelMessage');
+            
+            const spins = Math.floor(Math.random() * 2000) + 2000;
+            wheel.style.transform = `rotate(${spins}deg)`;
+            
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * CONFIG.wheelMessages.length);
+                message.textContent = CONFIG.wheelMessages[randomIndex];
+                createMiniExplosion(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight
+                );
+            }, 3000);
+        }
+
+        // ==================== COMPTEUR DE BISOUS ====================
+        function addKiss() {
+            kissCount++;
+            document.getElementById('kissCounter').textContent = kissCount;
+            
+            // Animation
+            const counter = document.getElementById('kissCounter');
+            counter.style.transform = 'scale(1.3)';
+            setTimeout(() => counter.style.transform = 'scale(1)', 200);
+            
+            createMiniExplosion(
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight
+            );
+            
+            if (kissCount % 10 === 0) {
+                showPopup('💋 10 bisous !', `Déjà ${kissCount} bisous échangés ! wesloo !`);
+                createHeartExplosion();
+            }
+        }
+
+        function addTenKisses() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(addKiss, i * 100);
+            }
+        }
+
+        function resetKisses() {
+            kissCount = 0;
+            document.getElementById('kissCounter').textContent = '0';
+        }
+
+        // ==================== SURPRISE ====================
+        function showSurprise() {
+            const messages = [
+                "enti ahla w azyen nawra fi denya ",
+                "nhhhbk ged denya w ma feha ",
+                "lehdidh maak ikhali galbi inagez men farha ",
+                "aychek eli nwaratli hyeti y ahla nwara fi denya",
+                "hobna ma kifo hta chay w rabi ikhalina ll baadhna",
+                "enti khaliti ll hyeti endha 9imaa ",
+                "maak enti kol lahdha n3ichhah farhan ",
+                "enti ahsen hja sarati fi hyetii koool "
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            showPopup('✨ SURPRISE MAGIQUE ✨', randomMessage);
+            createUltimateHeartExplosion();
+        }
+
+        // ==================== POPUP ====================
+        function showPopup(title, message) {
+            document.getElementById('popupTitle').textContent = title;
+            document.getElementById('popupMessage').innerHTML = message.replace(/\n/g, '<br>');
+            document.getElementById('popup').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+        }
+
+        function hidePopup() {
+            document.getElementById('popup').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        // ==================== EXPLOSIONS DE CŒURS ====================
+        function createMiniExplosion(x, y) {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ['❤️', '💕', '💖', '💗'][Math.floor(Math.random() * 4)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = x + 'px';
+                    heart.style.top = y + 'px';
+                    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.animation = `floatUp ${Math.random() * 2 + 1}s ease-out forwards`;
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 50);
+            }
+        }
+
+        function createHeartExplosion() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ['❤️', '💕', '💖', '💗', '💓', '💘'][Math.floor(Math.random() * 6)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = Math.random() * 40 + 20 + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.animation = `floatExplosion ${Math.random() * 3 + 2}s ease-out forwards`;
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        function createUltimateHeartExplosion() {
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝', '💞'][Math.floor(Math.random() * 8)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = Math.random() * 60 + 30 + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.animation = `floatUltimate ${Math.random() * 4 + 3}s ease-out forwards`;
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // Styles d'animation supplémentaires
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% { transform: translate(0, 0) scale(1); opacity: 1; }
+                100% { transform: translate(${Math.random() * 200 - 100}px, -200px) scale(0); opacity: 0; }
+            }
+
+            @keyframes floatExplosion {
+                0% { transform: translate(0, 0) scale(1); opacity: 1; }
+                100% { transform: translate(${Math.random() * 300 - 150}px, -300px) scale(0); opacity: 0; }
+            }
+
+            @keyframes floatUltimate {
+                0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+                100% { transform: translate(${Math.random() * 400 - 200}px, -400px) scale(0) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
